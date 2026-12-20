@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://qeozoxuprefjoufwtkdk.supabase.co; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#0e7c86">
+<title>Focus Hub</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+ <h1>Focus Hub</h1>
+ <nav id="nav"><button data-t="focus">Focus</button><button data-t="review">Review</button><button data-t="set">Settings</button></nav>
+ <button id="chip" class="chip"></button>
+</header>
+<div class="card banner hide" id="banner" role="status" title="Click to dismiss"></div>
+
+<div class="tab" id="focus">
+ <section class="today" id="today" aria-label="Today"></section>
+
+ <section class="card timer">
+  <label>Goal for this block<input id="goal" list="planList" placeholder="e.g. 4 projectile problems"></label><datalist id="planList"></datalist>
+  <div class="mode" id="mode"></div>
+  <div class="clock" id="clock"></div>
+  <div class="pb"><i id="pbar"></i></div>
+  <div class="hint" id="hint"></div>
+
+  <div class="ask hide" id="ask">
+   <b id="askTitle"></b>
+   <label class="inline">Minutes to count <input type="number" id="askMin" min="1"></label>
+   <div class="btns" id="askBtns"></div>
+  </div>
+
+  <div class="adj hide" id="adj">
+   <button data-add="-5">−5</button><button data-add="-3">−3</button><button data-add="-1">−1</button><span class="mut">min</span><button data-add="1">+1</button><button data-add="3">+3</button><button data-add="5">+5</button>
+   <small class="mut" id="adjNote"></small>
+  </div>
+  <div class="btns" id="timerBtns">
+   <button class="pri" id="bGo">Start focus block</button>
+   <button class="pri" id="bBrk">Start break</button>
+   <button id="bTook">Took the break</button>
+   <button id="bNext">Skip break, next block</button>
+   <button id="bPause">Pause</button>
+   <button id="bDrift">I drifted · <b id="drifts">0</b></button>
+   <button id="bEnd">Finish early</button>
+   <button id="bCancel">Cancel</button>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>Before you start</h2>
+  <div class="checks" id="checks"></div>
+  <blockquote id="tip" class="hide"></blockquote>
+ </section>
+
+
+
+ <details class="card"><summary>Plan list <span class="mut" id="planCount"></span></summary>
+  <div id="tasks"></div>
+  <div class="split"><label class="inline">Edit list for <select id="planDay"><option value="0">Today</option><option value="1">Tomorrow</option></select></label><button id="bPlan">Save list</button></div>
+  <textarea id="planText" rows="4" aria-label="Plan, one item per line" placeholder="One item per line"></textarea>
+ </details>
+
+ <details class="card" id="qBox"><summary>Time a question</summary>
+  <div class="row">
+   <label>Subject<input id="subj" list="subs" placeholder="Physics"></label>
+   <label>Topic<input id="topic" list="tops" placeholder="Rotational motion"></label>
+   <label>Question<input id="qid"></label>
+   <label>Difficulty<select id="diff"><option value="1">1 · Plug in</option><option value="2">2 · One concept</option><option value="3" selected>3 · Exam-typical</option><option value="4">4 · Multi-concept</option><option value="5">5 · Hardest</option></select></label>
+  </div>
+  <datalist id="subs"></datalist><datalist id="tops"></datalist>
+  <div class="clock sm" id="qclock">0:00</div><div class="hint" id="qhint"></div>
+  <div class="btns"><button class="pri" id="bQs">Start question</button><button id="bQp">Pause</button><button class="pri" id="bQx">Stop and log</button><button id="bQd">Discard</button></div>
+  <div id="fin" class="row hide">
+   <label>Result<select id="res"><option value="clean">Clean solve</option><option value="hint">Solved with a hint</option><option value="saw">Solved after seeing solution</option><option value="fail">Failed</option></select></label>
+   <label id="errW" class="hide">Main error<select id="err"><option>Concept gap</option><option>Wrong setup / diagram</option><option>Algebra / arithmetic</option><option>Units</option><option>Misread question</option><option>Formula recall</option><option>Ran out of time</option></select></label>
+   <label>Note (optional)<input id="note" placeholder="What tripped you up?"></label>
+   <button class="pri" id="bQsave">Save</button>
+  </div>
+ </details>
+ <details class="card" id="checkin"><summary>How was your day? <span class="mut" id="ciState"></span></summary>
+  <span class="seg" id="ciDay"><button data-d="0">Today</button><button data-d="-1">Yesterday</button></span>
+  <p id="ciSum"></p>
+  <div id="ciPick"></div>
+  <label>How do you feel about your day?<textarea id="ciFeel" data-f="feel" rows="2" maxlength="5000"></textarea></label>
+  <label>What worked?<textarea id="ciWorked" data-f="worked" rows="2" maxlength="5000"></textarea></label>
+  <label>Suggestions for tomorrow’s self?<textarea id="ciTip" data-f="tip" rows="2" maxlength="5000" placeholder="You will see this tomorrow before you start"></textarea></label>
+  <small class="mut" id="ciSaved">Saves as you type.</small>
+ </details>
+</div>
+
+<div class="tab hide" id="review">
+ <div class="seg" id="range"><button data-n="7">Last 7 days</button><button data-n="30">Last 30 days</button></div>
+ <section class="card"><p class="lead" id="lead"></p><div class="heros" id="heros"></div></section>
+ <section class="card"><h2>Focus and breaks per day</h2><div class="legend"><span><i class="k focus"></i>Focus</span><span><i class="k brk"></i>Break</span></div><div class="chart" id="chFocus"></div><details class="sub"><summary>Show as table</summary><div class="wrap" id="tblDays"></div></details></section>
+ <section class="card"><h2>Breaks</h2><div class="legend"><span><i class="dot taken"></i>Taken</span><span><i class="dot short"></i>Cut short</span><span><i class="dot skipped"></i>Skipped</span></div><div class="chart" id="chBreaks"></div></section>
+ <section class="card"><h2>How your days felt</h2><div id="moods"></div><div id="moodDay"></div></section>
+ <details class="card"><summary>Edit blocks and breaks <span class="mut" id="logCount"></span></summary><div class="wrap" id="rangeLog"></div></details>
+ <details class="card"><summary>More details: patterns, questions and mistakes</summary>
+  <h3>Patterns</h3><ul id="ins"></ul>
+  <h3>Redo list</h3><div class="wrap" id="tRedo"></div>
+  <h3>Questions by difficulty</h3><div class="wrap" id="tDiff"></div>
+  <h3>Questions by topic</h3><div class="wrap" id="tTopic"></div>
+  <h3>Mistakes by type</h3><div class="wrap" id="tErr"></div>
+  <h3>Question log</h3><div class="wrap" id="tLog"></div>
+ </details>
+</div>
+
+<div class="tab hide" id="set">
+ <section class="card" id="account"><h2>Your account</h2><div id="acc"></div></section>
+ <section class="card"><h2>Alerts</h2>
+  <p id="nState"></p>
+  <div class="btns left"><button id="nOn" class="pri">Turn on notifications</button><button id="nTest">Test alert</button></div>
+  <div class="checks"><label class="ck"><input type="checkbox" data-s="sound">Sound</label><label class="ck"><input type="checkbox" data-s="half">Halfway reminder</label><label class="ck"><input type="checkbox" data-s="auto">Start the next block by itself after a break</label></div>
+  <p class="mut">Edge may put this page to sleep, which delays alerts. In Edge, open Settings, System and performance, Performance, then add this site’s address under “Always keep these sites active”. Your minutes stay correct either way.</p>
+ </section>
+ <section class="card"><h2>Timer</h2><div class="row" id="cfg"></div><h3>Target minutes per question level</h3><div class="row" id="tg"></div></section>
+ <section class="card"><h2>Backup</h2><p class="mut" id="bkState"></p>
+  <div class="btns left"><button id="bkImport" class="pri">Import a backup</button><button id="bkExport">Download a backup</button><button id="csvB">Blocks as CSV</button><button id="csvQ">Questions as CSV</button><input type="file" id="file" accept=".json" class="hide"></div>
+  <p class="mut">Importing adds what is missing. It never replaces newer entries, so it is safe to run twice.</p>
+ </section>
+</div>
+</main>
+<div id="tt" class="tt hide" role="tooltip"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
